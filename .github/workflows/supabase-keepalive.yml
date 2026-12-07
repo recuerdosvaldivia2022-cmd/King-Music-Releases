@@ -1,0 +1,27 @@
+name: King Music - Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Comprobar Supabase
+        env:
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+          --retry 3 \
+          --max-time 30 \
+          "https://uvmayyzexcmxoynqjuio.supabase.co/rest/v1/king_keepalive?select=id" \
+          -H "apikey: $SUPABASE_KEY"
+
+          echo ""
+          echo "King Music - Supabase conectado correctamente"
